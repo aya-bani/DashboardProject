@@ -89,28 +89,51 @@ A comprehensive React dashboard for Webex Control Hub device management built wi
 
 ```
 src/
-├── App.jsx          # Main dashboard component
-├── App.css          # App-specific styles
-├── main.jsx         # React entry point
-├── index.css        # Global styles with Tailwind
-└── assets/          # Static assets
+├── App.jsx                    # Main dashboard component
+├── App.css                    # App-specific styles
+├── main.jsx                   # React entry point
+├── index.css                  # Global styles with Tailwind
+├── components/                # Reusable React components
+│   ├── index.jsx             # Component exports
+│   ├── Header.jsx            # Navigation and header
+│   ├── Sidebar.jsx           # Side navigation menu
+│   ├── StatsCards.jsx        # Overview statistics cards
+│   ├── WorkspacesTable.jsx   # Workspaces management table
+│   ├── DevicesTable.jsx      # Devices monitoring table
+│   ├── AnalyticsDashboard.jsx # Analytics and insights
+│   ├── QuickActions.jsx      # Settings quick actions
+│   └── RemoteAccessModal.jsx # Remote device access modal
+├── utils/                     # Shared utilities and constants
+│   ├── constants.jsx         # Mock data and configuration
+│   └── helpers.jsx           # Helper functions
+└── assets/                    # Static assets
 ```
 
 ## 🔧 Key Components
 
-### Main Dashboard Sections
-1. **Header/Navigation**: Logo, navigation tabs, search, and user profile
-2. **Overview Stats**: Key metrics cards with icons and numbers
-3. **Workspaces Table**: Comprehensive workspace management interface
-4. **Devices Table**: Device monitoring and control interface
-5. **Analytics Grid**: Multiple widgets showing insights and metrics
-6. **Quick Actions**: Administrative tools and configuration options
+### Component Architecture
+The dashboard is built with a modular component architecture for better maintainability and reusability:
+
+#### Core Components
+1. **Header.jsx**: Top navigation bar with search and mobile menu toggle
+2. **Sidebar.jsx**: Left sidebar navigation with menu items and quick stats
+3. **StatsCards.jsx**: Overview statistics with icons and metrics
+4. **WorkspacesTable.jsx**: Workspace management with filtering and actions
+5. **DevicesTable.jsx**: Device monitoring with remote access capabilities
+6. **AnalyticsDashboard.jsx**: Analytics widgets and insights
+7. **QuickActions.jsx**: Settings and administrative tools
+8. **RemoteAccessModal.jsx**: Modal for device remote control
+
+#### Utility Modules
+- **constants.jsx**: Mock data, configuration, and static values
+- **helpers.jsx**: Shared functions for status colors, filtering, and utilities
 
 ### Interactive Features
 - **Modal System**: Remote device access with live controls
 - **Filtering**: Real-time filtering of workspaces and devices
 - **Search**: Global search across all content
 - **Responsive Navigation**: Mobile-friendly menu system
+- **Component Isolation**: Each component handles its own state and logic
 
 ## 📊 Sample Data
 

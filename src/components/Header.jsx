@@ -15,16 +15,27 @@ const Header = ({
   searchQuery, 
   setSearchQuery, 
   showMobileMenu, 
-  setShowMobileMenu 
+  setShowMobileMenu,
+  showMobileSidebar,
+  setShowMobileSidebar
 }) => {
   return (
     <>
       <header className="bg-white shadow-sm border-b border-blue-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            {/* Logo */}
+            {/* Mobile menu button and Logo */}
             <div className="flex items-center">
-              <div className="flex-shrink-0">
+              {/* Mobile sidebar toggle */}
+              <button
+                onClick={() => setShowMobileSidebar(!showMobileSidebar)}
+                className="lg:hidden p-2 text-gray-400 hover:text-gray-600 mr-3"
+              >
+                <Bars3Icon className="w-6 h-6" />
+              </button>
+              
+              {/* Logo - hidden on mobile since it's in sidebar */}
+              <div className="flex-shrink-0 hidden lg:block">
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
                   Webex Control Hub
                 </h1>
